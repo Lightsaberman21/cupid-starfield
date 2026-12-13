@@ -8,7 +8,7 @@ local GameOver = {}
 GameOver.__index = GameOver
 
 function  GameOver.new(app)
-  return setmetatable({ app = app, stars = starfield.new(160, 11), t = 0, stats = { score = 0, level = 1 } }, GameOver)
+  return setmetatable({ app = app, stars = Starfield.new(160, 11), t = 0, stats = { score = 0, level = 1 } }, GameOver)
 end
 
 function GameOver:enter(stats)
@@ -27,7 +27,7 @@ function GameOver:action(name)
     sfx.play("select")
     self.app.scenes:switch("play")
   elseif name == "back" then
-    self.app.scenes:swicth("title")
+    self.app.scenes:switch("title")
   end
 end
 
@@ -39,7 +39,7 @@ function GameOver:draw()
   if s.new_best then
     hud.text("NEW BEST!", 0, 360, 28, col.pickup, "center")
   else
-    hud.text("BEST " .. s.level, 0, 410, 20, col.dim, "center")
+    hud.text("BEST " .. util.format_score(self.app.save.best), 0, 360, 24, col.dim, "center")
   end
   hud.text("reached level " .. s.level, 0, 410, 20, col.dim, "center")
   hud.text("ENTER  retry          ESC  title", 0, 520, 22, col.text, "center")

@@ -18,7 +18,7 @@ local function synth(f0, f1, dur, vol, wave)
   for i = 0, n - 1 do
     local t = i / n
     phase = phase + (f0 + (f1 - f0) * t) / RATE
-    local select
+    local s
     if wave == "square" then s = (phase % 1 < 0.5) and 0.6 or -0.6
     elseif wave == "noise" then
       s = love.math.random() * 2 - 1

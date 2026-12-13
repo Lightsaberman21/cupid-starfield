@@ -18,7 +18,7 @@ function App.load()
   App.scenes = SceneManager.new()
   App.scenes:register("title", require("src.scenes.title").new(App))
   App.scenes:register("play", require("src.scenes.play").new(App))
-  App.scenes:register("gameover", require("src.scenes.gameover"))
+  App.scenes:register("gameover", require("src.scenes.gameover").new(App))
 
   devtools.install(App)
   App.scenes:switch("title")

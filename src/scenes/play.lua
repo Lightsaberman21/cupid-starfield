@@ -18,10 +18,19 @@ end
 
 
 local function build_walls(world)
-    local body = love.physics.newBody(world, 0, 0, "static")
-    local shape = love.physics.newChainShape(body, true, 0, 0, C.W, 0, C.W, C.H, 0, C.H)
+  local body = love.physics.newBody(world, 0, 0, "static")
+  local t = 200
+  local rects = {
+    { C.W / 2,     -t / 2,       C.W + t * 2, t }, -- top
+    { C.W / 2,     C.H + t / 2,  C.W + t * 2, t }, -- bottom
+    { -t / 2,      C.H / 2,      t, C.H + t * 2 }, -- left
+    { C.W + t / 2, C.H / 2,      t, C.H + t * 2 }, -- right
+  }
+  for _, r in ipairs(rects) do
+    local shape = love.physics.newRectangleShape(body, r[1], r[2], r[3], r[4])
     shape:setRestitution(0.7)
-    return body
+  end
+  return body
 end
 
 function Play:enter()
@@ -79,6 +88,7 @@ end
 
 function Play:begin_contact(a, b)
     local ua, ub = a:getBody():getUserData(), b:getBody():getUserData()
+     print("contact:", ua and ua.kind, ub and ub.kind)
     if not ua or not ub then return end
     if ua.kind ~= "player" then ua, ub = ub, ua end
     if ua.kind ~= "player" then return end

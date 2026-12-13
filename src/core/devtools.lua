@@ -49,7 +49,7 @@ function devtools.install(app)
   end)
   cupid.add("stats", function()
     local p = play()
-    return p and p:dev_stats() or ("fps " .. love.time.getFPS())
+    return p and p:dev_stats() or ("fps " .. love.timer.getFPS())
   end)
 end
 

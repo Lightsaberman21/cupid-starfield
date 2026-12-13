@@ -3,7 +3,7 @@ local save = {}
 local FILE = "save.dat"
 
 function save.encode(t)
-  local keys ={}
+  local keys, lines = {}, {}
   for k in pairs(t) do keys[#keys + 1] = k end
   table.sort(keys)
   for _, k in ipairs(keys) do lines[#lines + 1] = k .. "=" .. tostring(t[k]) end
@@ -12,7 +12,7 @@ end
 
 function save.decode(s)
   local t = {}
-  for line in tostring(s or ""):gmatch("[^\r\n+") do
+    for line in tostring(s or ""):gmatch("[^\r\n]+") do
     local k, v = line:match("^([%w_]+)=(.*)$")
     if k then t[k] = tonumber(v) or v end
   end

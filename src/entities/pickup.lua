@@ -8,6 +8,7 @@ function Pickup.new(world, x, y)
   self.body = love.physics.newBody(world, x, y, "static")
   self.shape = love.physics.newCircleShape(self.body, K.radius)
   self.shape:setSensor(true)
+  self.body:setUserData({ kind = "pickup", ref = self })
   self.life = K.lifetime
   self.age = 0
   self.collected = false

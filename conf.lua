@@ -14,7 +14,7 @@ function love.conf(t)
   t.window.title = "Stardrift" .. (debug_build and "  [debug]" or "")
   t.window.width = 1280
   t.window.height = 720
-  t.window.resizeable = false
+  t.window.resizable = false
   t.window.vsync = 1
   t.window.msaa = 4
 

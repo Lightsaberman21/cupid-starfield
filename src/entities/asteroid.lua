@@ -23,6 +23,7 @@ function Asteroid.new(world, x, y, radius, vx, vy)
   self.shape:setFriction(0)
   self.body:setLinearVelocity(vx, vy)
   self.body:setAngularVelocity(util.rand(-1.5, 1.5))
+  self.body:setUserData({ kind = "asteroid", ref = self })
   return self
 end
 

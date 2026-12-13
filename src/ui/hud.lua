@@ -18,7 +18,7 @@ function hud.draw(play)
   text("LEVEL " .. play.level, 0, 22, 20, col.dim, "center")
 
   if play.combo > 1 then
-    local k = util.clamp(play.combo_timer / C.COMBO.windows, 0, 1)
+    local k = util.clamp(play.combo_timer / C.COMBO.window, 0, 1)
     text("x" .. play.combo, 30, 66, 26, col.pickup)
     love.graphics.setColor(col.pickup[1], col.pickup[2], col.pickup[3], 0.8)
     love.graphics.rectangle("fill", 30, 98, 70 * k, 3)

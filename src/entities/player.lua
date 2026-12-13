@@ -16,6 +16,7 @@ function Player.new(world, x, y)
   self.shape = love.physics.newCircleShape(self.body, P.radius)
   self.shape:setDensity(P.density)
   self.shape:setRestitution(0.4)
+  self.body:setUserData({ kind = "player", ref = self })
 
   self.hp = P.max_hp
   self.invuln = 1.0
@@ -23,6 +24,7 @@ function Player.new(world, x, y)
   self.thrusting = false
   self.dead = false
   self.god = false
+  self.body:setBullet(true)
   return self
 end
 
